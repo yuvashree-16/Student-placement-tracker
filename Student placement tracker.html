@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🎓 Placement Tracker</div>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#companies">Companies</a>
+        <a href="#applications">My Applications</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Student Placement Portal</h1>
+    <p>Explore opportunities and track your placement journey.</p>
+</section>
+
+<main>
+
+<!-- Dashboard -->
+<section id="dashboard">
+    <h2>Dashboard Overview</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="totalApps">0</h3>
+            <p>Total Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="interviews">0</h3>
+            <p>Interviews</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="selected">0</h3>
+            <p>Selected</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="pending">0</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+</section>
+
+<!-- Company Listings -->
+<section id="companies">
+    <h2>Available Company Opportunities</h2>
+
+    <div class="filters">
+        <input type="text" id="search"
+            placeholder="Search company or role...">
+
+        <select id="roleFilter">
+            <option value="">All Roles</option>
+            <option value="Software Developer">Software Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Web Developer">Web Developer</option>
+            <option value="Cloud Engineer">Cloud Engineer</option>
+        </select>
+
+        <select id="eligibilityFilter">
+            <option value="">All Eligibility</option>
+            <option value="eligible">Eligible</option>
+            <option value="noteligible">Not Eligible</option>
+        </select>
+    </div>
+
+    <div id="companyList" class="company-grid"></div>
+</section>
+
+<!-- Application Records -->
+<section id="applications">
+    <h2>My Application Records</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Interview Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="applicationList"></tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<!-- Application Modal -->
+<div id="applicationModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <h2>Apply for Opportunity</h2>
+
+        <form id="applicationForm">
+            <input type="hidden" id="companyId">
+
+            <label>Company Name</label>
+            <input type="text" id="companyName" readonly>
+
+            <label>Job Role</label>
+            <input type="text" id="jobRole" readonly>
+
+            <label>Application Date</label>
+            <input type="date" id="appliedDate" required>
+
+            <label>Application Status</label>
+            <select id="status">
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <label>Interview Date</label>
+            <input type="date" id="interviewDate">
+
+            <label>Notes</label>
+            <textarea id="notes"
+                placeholder="Enter application notes..."></textarea>
+
+            <button type="submit">Save Application</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Student Placement Tracker | Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
